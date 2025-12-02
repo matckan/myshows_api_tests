@@ -31,3 +31,5 @@ GET /api/v1/series - получение списка фильмов/сериал
 pip install -r requirements.txt
 
 
+
+## Branch: develop
