@@ -21,6 +21,8 @@
 | `schemas/series_get.yml` | файл | schema ручки get /api/v1/series |
 | `tests/` | папка | Тестовые сценарии |
 | `tests/test_myshows_api.py` | файл | Тесты API endpoints |
+| `allure-report/` | папка | сгенерированные HTML отчеты Allure (не включено в git) |
+| `allure-results/` | папка | сырые результаты тестов для Allure (не включено в git) |
 
 # Тестируемые endpoints
 POST /api/v1/series - создание фильма/сериала
@@ -33,3 +35,54 @@ GET /api/v1/series/id - получение списка фильмов/сери�
 
 ```bash
 pip install -r requirements.txt
+```
+## Allure отчеты
+
+### Логирование API вызовов
+Каждый API вызов автоматически логируется в Allure отчет с деталями:
+- URL запроса
+- Метод (GET/POST/PATCH и т.д.)
+- Заголовки запроса
+- Тело запроса (если есть)
+- Код ответа (HTTP status)
+- Заголовки ответа
+- Тело ответа
+
+### Декораторы Allure:
+- `@allure.suite("Название сюита")` - группировка тестов в отчете
+- `@allure.title("Человекочитаемое название теста")` - название теста в отчете
+- `@allure.step("Описание шага")` - детализация шагов теста
+
+### Генерация отчетов
+
+### Запуск тестов с генерацией Allure результатов:
+```bash
+pytest --alluredir=./allure-results
+```
+### Генерация HTML отчета:
+# Создать единый HTML файл
+allure generate --clean --single-file allure-results/
+
+# Или запустить локальный сервер
+allure serve allure-results/
+
+### Запуск тестов:
+# Все тесты
+pytest
+
+# С генерацией Allure результатов
+pytest --alluredir=./allure-results
+
+# Конкретный класс тестов
+pytest tests/test_pokemonbattle_api.py::TestGetTrainers
+
+# По маркерам
+pytest -m "negative"
+
+### Генерация и просмотр отчетов:
+# Генерация отчета
+allure generate --clean --single-file allure-results/
+
+# Просмотр в браузере
+allure open allure-report/
+
